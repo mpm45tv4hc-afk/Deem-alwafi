@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Deem Alwafi — ePortfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --green: #1a4a3a;
+    --green-mid: #2d6a54;
+    --green-light: #4a9070;
+    --cream: #f5f0e8;
+    --cream-dark: #e8e0d0;
+    --text: #1a1a1a;
+    --text-light: #555;
+    --white: #fff;
+    --gold: #c8a96e;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(26,74,58,0.97);
+    backdrop-filter: blur(10px);
+    padding: 0 40px;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px;
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem; color: var(--cream);
+    letter-spacing: 1px;
+  }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a {
+    color: rgba(245,240,232,0.75);
+    text-decoration: none; font-size: 0.85rem;
+    letter-spacing: 0.5px;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    background: linear-gradient(135deg, var(--green) 0%, var(--green-mid) 60%, #1e5c46 100%);
+    display: flex; align-items: center; justify-content: center;
+    text-align: center;
+    position: relative; overflow: hidden;
+    padding: 100px 40px 60px;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 30% 70%, rgba(200,169,110,0.12) 0%, transparent 60%),
+                radial-gradient(ellipse at 70% 20%, rgba(74,144,112,0.2) 0%, transparent 50%);
+  }
+  .hero-dot {
+    position: absolute; border-radius: 50%;
+    background: rgba(255,255,255,0.04);
+  }
+  .hero-dot.d1 { width:350px; height:350px; top:-80px; right:-80px; }
+  .hero-dot.d2 { width:200px; height:200px; bottom:60px; left:40px; }
+  .hero-dot.d3 { width:80px; height:80px; top:180px; left:20%; background: rgba(200,169,110,0.15); }
+
+  .hero-inner { position: relative; z-index: 1; }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(200,169,110,0.2);
+    border: 1px solid rgba(200,169,110,0.4);
+    color: var(--gold);
+    font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase;
+    padding: 6px 18px; border-radius: 20px;
+    margin-bottom: 28px;
+    animation: fadeUp 0.8s ease both;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 7vw, 5.5rem);
+    color: var(--white);
+    line-height: 1.05;
+    margin-bottom: 20px;
+    animation: fadeUp 0.8s 0.15s ease both;
+  }
+  .hero h1 span { color: var(--gold); }
+  .hero-sub {
+    font-size: 1.05rem; color: rgba(245,240,232,0.7);
+    margin-bottom: 12px; letter-spacing: 0.3px;
+    animation: fadeUp 0.8s 0.25s ease both;
+  }
+  .hero-id {
+    font-size: 0.85rem; color: rgba(200,169,110,0.8);
+    letter-spacing: 2px; text-transform: uppercase;
+    margin-bottom: 48px;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+  .hero-stats {
+    display: flex; gap: 48px; justify-content: center;
+    animation: fadeUp 0.8s 0.4s ease both;
+  }
+  .stat { text-align: center; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; color: var(--gold);
+    display: block;
+  }
+  .stat-label { font-size: 0.75rem; color: rgba(245,240,232,0.6); letter-spacing: 1px; text-transform: uppercase; }
+
+  .scroll-indicator {
+    position: absolute; bottom: 32px; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    color: rgba(245,240,232,0.4); font-size: 0.7rem; letter-spacing: 1px;
+    animation: bounce 2s infinite;
+  }
+  .scroll-indicator::after {
+    content: '';
+    display: block; width: 1px; height: 40px;
+    background: linear-gradient(to bottom, rgba(245,240,232,0.4), transparent);
+  }
+
+  /* SECTIONS */
+  section { padding: 100px 40px; max-width: 1100px; margin: 0 auto; }
+  .section-label {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-size: 0.72rem; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--green-light); margin-bottom: 16px;
+  }
+  .section-label::before {
+    content: ''; display: inline-block; width: 24px; height: 1px;
+    background: var(--green-light);
+  }
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    color: var(--green); margin-bottom: 60px; line-height: 1.15;
+  }
+
+  /* CV */
+  .cv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+  .cv-card {
+    background: var(--white);
+    border-radius: 16px; padding: 36px;
+    border-left: 4px solid var(--green);
+    box-shadow: 0 4px 24px rgba(26,74,58,0.07);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .cv-card:hover { transform: translateY(-4px); box-shadow: 0 8px 32px rgba(26,74,58,0.12); }
+  .cv-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem; color: var(--green); margin-bottom: 4px;
+  }
+  .cv-card .meta { font-size: 0.8rem; color: var(--green-light); letter-spacing: 0.5px; margin-bottom: 14px; }
+  .cv-card p { font-size: 0.9rem; color: var(--text-light); line-height: 1.7; }
+
+  .cv-full {
+    background: var(--white);
+    border-radius: 20px; padding: 48px;
+    box-shadow: 0 4px 24px rgba(26,74,58,0.07);
+    margin-bottom: 48px;
+  }
+  .cv-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem; color: var(--green); margin-bottom: 4px;
+  }
+  .cv-info { font-size: 0.9rem; color: var(--text-light); margin-bottom: 32px; }
+  .cv-section-title {
+    font-size: 0.72rem; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--green-light); margin: 28px 0 12px;
+    padding-bottom: 8px; border-bottom: 1px solid var(--cream-dark);
+  }
+  .skill-pills { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+  .pill {
+    background: var(--cream); color: var(--green);
+    padding: 6px 16px; border-radius: 20px;
+    font-size: 0.82rem; border: 1px solid var(--cream-dark);
+  }
+
+  /* HOBBIES */
+  .hobbies-section { background: var(--green); margin: 0; max-width: 100%; padding: 100px 40px; }
+  .hobbies-inner { max-width: 1100px; margin: 0 auto; }
+  .hobbies-section .section-label { color: var(--gold); }
+  .hobbies-section .section-label::before { background: var(--gold); }
+  .hobbies-section h2 { color: var(--white); }
+  .hobbies-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .hobby-card {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 20px; padding: 40px 32px;
+    text-align: center;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .hobby-card:hover { background: rgba(255,255,255,0.12); transform: translateY(-4px); }
+  .hobby-icon { font-size: 3rem; margin-bottom: 20px; display: block; }
+  .hobby-card h3 { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: var(--white); margin-bottom: 12px; }
+  .hobby-card p { font-size: 0.88rem; color: rgba(245,240,232,0.65); line-height: 1.7; }
+
+  /* WORK SAMPLES */
+  .work-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  .work-card {
+    background: var(--white);
+    border-radius: 20px; overflow: hidden;
+    box-shadow: 0 4px 24px rgba(26,74,58,0.07);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .work-card:hover { transform: translateY(-6px); box-shadow: 0 12px 40px rgba(26,74,58,0.14); }
+  .work-card-header {
+    background: linear-gradient(135deg, var(--green) 0%, var(--green-mid) 100%);
+    padding: 36px 32px 28px;
+    position: relative; overflow: hidden;
+  }
+  .work-card-header::after {
+    content: '';
+    position: absolute; bottom: -24px; right: -24px;
+    width: 80px; height: 80px; border-radius: 50%;
+    background: rgba(255,255,255,0.07);
+  }
+  .work-tag {
+    display: inline-block;
+    background: rgba(200,169,110,0.25); color: var(--gold);
+    font-size: 0.7rem; letter-spacing: 1.5px; text-transform: uppercase;
+    padding: 4px 12px; border-radius: 10px; margin-bottom: 14px;
+  }
+  .work-card-header h3 { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: var(--white); line-height: 1.3; }
+  .work-card-body { padding: 28px 32px; }
+  .work-card-body p { font-size: 0.9rem; color: var(--text-light); line-height: 1.7; margin-bottom: 16px; }
+  .work-meta { display: flex; gap: 16px; flex-wrap: wrap; }
+  .work-meta-item { font-size: 0.78rem; color: var(--green-light); display: flex; align-items: center; gap: 4px; }
+
+  /* LABS */
+  .lab-card {
+    background: var(--white);
+    border-radius: 16px; padding: 32px 36px;
+    margin-bottom: 20px;
+    display: flex; align-items: flex-start; gap: 24px;
+    box-shadow: 0 4px 20px rgba(26,74,58,0.06);
+    border: 1px solid var(--cream-dark);
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .lab-card:hover { border-color: var(--green-light); transform: translateX(4px); }
+  .lab-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem; color: var(--cream-dark);
+    line-height: 1; min-width: 48px;
+  }
+  .lab-info h3 { font-family: 'Playfair Display', serif; font-size: 1.15rem; color: var(--green); margin-bottom: 6px; }
+  .lab-info p { font-size: 0.88rem; color: var(--text-light); line-height: 1.6; }
+  .lab-badge {
+    margin-left: auto; flex-shrink: 0;
+    background: rgba(26,74,58,0.08); color: var(--green);
+    padding: 6px 14px; border-radius: 20px;
+    font-size: 0.75rem; font-weight: 500;
+  }
+
+  /* SCHOOL WORK */
+  .school-card {
+    background: linear-gradient(135deg, var(--green) 0%, #163d2e 100%);
+    border-radius: 20px; padding: 48px;
+    color: var(--white);
+    display: flex; gap: 48px; align-items: center;
+    box-shadow: 0 8px 40px rgba(26,74,58,0.2);
+  }
+  .school-text { flex: 1; }
+  .school-text h3 { font-family: 'Playfair Display', serif; font-size: 1.5rem; margin-bottom: 16px; color: var(--gold); }
+  .school-text p { font-size: 0.92rem; color: rgba(245,240,232,0.75); line-height: 1.8; }
+  .school-visual {
+    width: 180px; height: 180px; flex-shrink: 0;
+    background: rgba(255,255,255,0.06);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 4rem;
+    border: 2px solid rgba(200,169,110,0.3);
+  }
+
+  /* FOOTER */
+  footer {
+    background: #111; color: rgba(255,255,255,0.4);
+    text-align: center; padding: 32px;
+    font-size: 0.82rem; letter-spacing: 0.5px;
+  }
+  footer span { color: var(--gold); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(8px); }
+  }
+
+  /* DIVIDER */
+  .divider {
+    width: 60px; height: 3px;
+    background: linear-gradient(to right, var(--green), var(--green-light));
+    border-radius: 2px; margin-bottom: 48px;
+  }
+
+  @media (max-width: 768px) {
+    .cv-grid, .work-grid, .hobbies-grid { grid-template-columns: 1fr; }
+    .school-card { flex-direction: column; }
+    .nav-links { display: none; }
+    section { padding: 60px 20px; }
+    .hobbies-section { padding: 60px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Deem Alwafi</div>
+  <ul class="nav-links">
+    <li><a href="#cv">CV</a></li>
+    <li><a href="#hobbies">Hobbies</a></li>
+    <li><a href="#work">UBT Work</a></li>
+    <li><a href="#labs">Labs</a></li>
+    <li><a href="#school">School Work</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-dot d1"></div>
+  <div class="hero-dot d2"></div>
+  <div class="hero-dot d3"></div>
+  <div class="hero-inner">
+    <div class="hero-badge">ePortfolio · BAIS 101</div>
+    <h1>Deem<br/><span>Alwafi</span></h1>
+    <p class="hero-sub">Business Information Systems Student · University of Business and Technology</p>
+    <p class="hero-id">ID: YA5231 &nbsp;|&nbsp; Fall 2025</p>
+    <div class="hero-stats">
+      <div class="stat">
+        <span class="stat-num">2</span>
+        <span class="stat-label">Assignments</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">2</span>
+        <span class="stat-label">Lab Files</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">3</span>
+        <span class="stat-label">Passions</span>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-indicator">scroll</div>
+</div>
+
+<!-- CV -->
+<section id="cv">
+  <div class="section-label">Section 01</div>
+  <h2>Curriculum Vitae</h2>
+
+  <div class="cv-full">
+    <div style="display:flex; align-items:flex-start; gap:32px; flex-wrap:wrap;">
+      <div style="flex:1; min-width:220px;">
+        <div class="cv-name">Deem Yousef Al-Wafi</div>
+        <div class="cv-info" style="margin-bottom:0;">
+          📍 Jeddah, Kingdom of Saudi Arabia &nbsp;·&nbsp; 🇸🇦 Saudi<br/>
+          📞 0541267053 &nbsp;·&nbsp; ✉️ Dy.rw.21@gmail.com
+        </div>
+      </div>
+      <div style="background:var(--cream); border-radius:12px; padding:20px 28px; min-width:200px;">
+        <div style="font-size:0.7rem; letter-spacing:2px; text-transform:uppercase; color:var(--green-light); margin-bottom:8px;">Student ID</div>
+        <div style="font-family:'Playfair Display',serif; font-size:1.4rem; color:var(--green);">YA5231</div>
+        <div style="font-size:0.8rem; color:var(--text-light); margin-top:4px;">UBT · Fall 2025</div>
+      </div>
+    </div>
+
+    <div class="cv-section-title">Career Objective</div>
+    <p style="color:var(--text-light); line-height:1.8; font-size:0.93rem;">
+      To work in a stimulating and professional environment that enables me to contribute to challenges with participation and effective teamwork in the growth and development of the organization, and to invest what I have of knowledge and skills that I have gained over the years of study, with the aim of gaining more experience and knowledge in various fields.
+    </p>
+
+    <div class="cv-section-title">Education</div>
+    <div style="padding: 16px 0; border-bottom: 1px solid var(--cream-dark); margin-bottom:16px;">
+      <strong style="color:var(--green); font-size:1rem;">University of Business and Technology (UBT)</strong>
+      <p style="color:var(--text-light); font-size:0.88rem; margin-top:4px;">Bachelor's Degree in Business Administration &nbsp;·&nbsp; 2024 – Present</p>
+    </div>
+    <div style="padding: 16px 0;">
+      <strong style="color:var(--green); font-size:1rem;">Dar Al-Rowad Model Schools — Jeddah</strong>
+      <p style="color:var(--text-light); font-size:0.88rem; margin-top:4px;">High School &nbsp;·&nbsp; GPA: <strong style="color:var(--green);">95.53</strong> &nbsp;·&nbsp; 1445 – 2024</p>
+    </div>
+
+    <div class="cv-section-title">Work Experience & Volunteering</div>
+    <div style="display:flex; flex-direction:column; gap:12px;">
+      <div style="display:flex; align-items:flex-start; gap:14px; padding:16px; background:var(--cream); border-radius:10px;">
+        <span style="font-size:1.3rem;">🕌</span>
+        <p style="color:var(--text-light); font-size:0.9rem; line-height:1.6;">Volunteer work at the <strong style="color:var(--green);">Charity Association for the Holy Quran</strong> — 40 hours</p>
+      </div>
+      <div style="display:flex; align-items:flex-start; gap:14px; padding:16px; background:var(--cream); border-radius:10px;">
+        <span style="font-size:1.3rem;">⚽</span>
+        <p style="color:var(--text-light); font-size:0.9rem; line-height:1.6;">Volunteered with the <strong style="color:var(--green);">Children's Sports Department</strong> at Dar Al-Rowad Model Schools</p>
+      </div>
+      <div style="display:flex; align-items:flex-start; gap:14px; padding:16px; background:var(--cream); border-radius:10px;">
+        <span style="font-size:1.3rem;">🎓</span>
+        <p style="color:var(--text-light); font-size:0.9rem; line-height:1.6;">Completed <strong style="color:var(--green);">10 volunteer hours</strong> in the HR Day Program — Recruitment & Talent Acquisition at UBT</p>
+      </div>
+    </div>
+
+    <div class="cv-section-title">Personal Skills</div>
+    <div class="skill-pills">
+      <span class="pill">Time Management</span>
+      <span class="pill">Problem Solving & Analysis</span>
+      <span class="pill">Communication & Teamwork</span>
+      <span class="pill">Leadership</span>
+      <span class="pill">Working Under Pressure</span>
+    </div>
+
+    <div class="cv-section-title">Technical Skills</div>
+    <div class="skill-pills">
+      <span class="pill">Canva</span>
+      <span class="pill">Photography</span>
+      <span class="pill">Graphic Design</span>
+      <span class="pill">Microsoft Office</span>
+      <span class="pill">Social Media</span>
+    </div>
+
+    <div class="cv-section-title">Languages</div>
+    <div class="skill-pills">
+      <span class="pill">Arabic — Native</span>
+      <span class="pill">English — Proficient</span>
+    </div>
+  </div>
+</section>
+
+<!-- HOBBIES -->
+<div class="hobbies-section" id="hobbies">
+  <div class="hobbies-inner">
+    <div class="section-label">Section 02</div>
+    <h2>Hobbies & Interests</h2>
+    <div class="hobbies-grid">
+      <div class="hobby-card">
+        <span class="hobby-icon">🏃‍♀️</span>
+        <h3>Running</h3>
+        <p>Running is more than a sport — it's a daily ritual of clearing the mind and pushing limits. Whether it's an early morning run or an evening jog, each step is a reminder that progress is built one stride at a time. It teaches discipline, patience, and the power of consistency.</p>
+      </div>
+      <div class="hobby-card">
+        <span class="hobby-icon">💪</span>
+        <h3>Bodybuilding</h3>
+        <p>Bodybuilding is a commitment to self-transformation. It's about setting goals, following a structured plan, and watching the results of hard work unfold over time. Beyond the physical, it builds mental toughness, resilience, and an appreciation for the process — qualities that translate directly into academic and professional life.</p>
+      </div>
+      <div class="hobby-card">
+        <span class="hobby-icon">🧘‍♀️</span>
+        <h3>Yoga</h3>
+        <p>Yoga brings balance to a demanding lifestyle. Practiced occasionally, it serves as a counterweight to the intensity of training — restoring flexibility, reducing stress, and grounding the mind. It's a reminder that strength and stillness are not opposites; they complement each other beautifully.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- UBT WORK / ASSIGNMENTS -->
+<section id="work">
+  <div class="section-label">Section 03</div>
+  <h2>UBT Academic Work</h2>
+  <div class="work-grid">
+
+    <div class="work-card">
+      <div class="work-card-header">
+        <span class="work-tag">Assignment 1 · Organizational Behavior</span>
+        <h3>Individual Behavior in Organizations and Its Impact on Performance</h3>
+      </div>
+      <div class="work-card-body">
+        <p>An analytical presentation exploring how individual attitudes, personality traits, and emotional responses shape workplace behavior and organizational performance. The study used <em>The Devil Wears Prada</em> as a case lens to examine concepts such as burnout, toxic leadership, emotional labor, and person-organization fit.</p>
+        <div class="work-meta">
+          <span class="work-meta-item">📅 Fall 2025</span>
+          <span class="work-meta-item">🎓 BAIS 101</span>
+          <span class="work-meta-item">📊 Presentation Format</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="work-card">
+      <div class="work-card-header">
+        <span class="work-tag">Assignment 2 · Information Systems</span>
+        <h3>Introduction to Information Systems</h3>
+      </div>
+      <div class="work-card-body">
+        <p>A structured academic report covering core IS concepts including cloud computing, service models (IaaS, PaaS, SaaS), and major technology providers such as AWS, Microsoft Azure, and Google Cloud Platform. The assignment demonstrated the ability to research, synthesize, and present technical information clearly.</p>
+        <div class="work-meta">
+          <span class="work-meta-item">📅 24 April 2025</span>
+          <span class="work-meta-item">🎓 BAIS 101</span>
+          <span class="work-meta-item">📄 Written Report</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- LABS -->
+<section id="labs" style="padding-top: 0;">
+  <div class="section-label">Section 04</div>
+  <h2>Lab Files</h2>
+
+  <div class="lab-card">
+    <div class="lab-num">01</div>
+    <div class="lab-info">
+      <h3>Excel Lab — Northwind Traders Product Database</h3>
+      <p>A comprehensive Excel exercise using real business data from Northwind Traders. The lab involved working with product catalogs, customer records, order histories, and inventory data across multiple sheets. Skills practiced include data organization, filtering, referencing, and understanding relational data structures in a business context.</p>
+    </div>
+    <span class="lab-badge">Microsoft Excel</span>
+  </div>
+
+  <div class="lab-card">
+    <div class="lab-num">02</div>
+    <div class="lab-info">
+      <h3>Excel Lab — Student Grades & Performance Analysis</h3>
+      <p>A grade calculation lab involving student scores across subjects (Math, Biology, English, Art) with applied formulas for totals, averages, maximum and minimum values, bonus points, and automatic pass/fail grading logic. Demonstrated proficiency in Excel functions including SUM, AVERAGE, MAX, MIN, and conditional formatting.</p>
+    </div>
+    <span class="lab-badge">Microsoft Excel</span>
+  </div>
+
+</section>
+
+<!-- SCHOOL / PREVIOUS WORK -->
+<section id="school" style="padding-top: 0;">
+  <div class="section-label">Section 05</div>
+  <h2>Previous Academic Work</h2>
+
+  <div class="school-card">
+    <div class="school-text">
+      <h3>Dar Al-Rowad Model Schools — Jeddah</h3>
+      <p>Graduated with a <strong style="color:var(--gold);">GPA of 95.53</strong> — a result that reflects years of hard work, dedication, and academic consistency. During my time at Dar Al-Rowad, I developed strong foundations in analytical thinking, communication, and self-discipline.</p>
+      <br/>
+      <p>Beyond academics, I actively contributed to school life by volunteering with the <strong style="color:var(--gold);">Children's Sports Department</strong>, which strengthened my teamwork skills and sense of community responsibility. These formative years shaped the work ethic and values I bring to every challenge at UBT.</p>
+    </div>
+    <div class="school-visual">🎓</div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>ePortfolio of <span>Deem Alwafi</span> &nbsp;·&nbsp; ID: YA5231 &nbsp;·&nbsp; BAIS 101 &nbsp;·&nbsp; University of Business and Technology &nbsp;·&nbsp; Fall 2025</p>
+  <p style="margin-top: 8px;">Instructor: Dr. Halah Nasseif</p>
+</footer>
+
+</body>
+</html>
